@@ -1,0 +1,43 @@
+﻿using DecentSilvia.Common.Services.Audit;
+using DecentSilvia.Core.API.Queries;
+using DecentSilvia.Core.Application.DAL;
+using DecentSilvia.Core.Common.Enum;
+using Ark.Tools.Core;
+using Ark.Tools.Solid;
+
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace DecentSilvia.Core.Application.Handlers.Queries
+{
+    internal sealed class Audit_GetQueryHandler : IQueryHandler<Audit_GetQuery.V1, PagedResult<AuditDto<AuditKind>>>
+    {
+        private readonly ICoreDataContextFactory _dataContext;
+
+        public Audit_GetQueryHandler(ICoreDataContextFactory dataContext)
+        {
+            _dataContext = dataContext;
+        }
+
+        public PagedResult<AuditDto<AuditKind>> Execute(Audit_GetQuery.V1 query)
+        {
+            return ExecuteAsync(query).ConfigureAwait(true).GetAwaiter().GetResult();
+        }
+
+        public async Task<PagedResult<AuditDto<AuditKind>>> ExecuteAsync(Audit_GetQuery.V1 query, CancellationToken ctk = default)
+        {
+            await using var ctx = await _dataContext.CreateAsync(ctk);
+
+            var (records, count) = await ctx.ReadAuditByFilterAsync(query, ctk: ctk);
+
+            return new PagedResult<AuditDto<AuditKind>>()
+            {
+                Count = count,
+                IsCountPartial = false,
+                Data = records,
+                Skip = query.Skip,
+                Limit = query.Limit
+            };
+        }
+    }
+}

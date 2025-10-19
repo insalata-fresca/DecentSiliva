@@ -1,0 +1,55 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <PreserveCompilationContext>true</PreserveCompilationContext>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Ark.Tools.Reqnroll" Version="5.5.0" />
+		<PackageReference Include="ExcelDataReader" Version="3.7.0" />
+		<PackageReference Include="ExcelDataReader.DataSet" Version="3.7.0" />
+		<PackageReference Include="KubernetesClient" Version="18.0.5" />
+		<PackageReference Include="Microsoft.AspNetCore.TestHost" Version="8.0.20" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+		<PackageReference Include="Microsoft.SqlServer.DacFx" Version="170.1.61" />
+		<PackageReference Include="Moq" Version="4.20.72" />
+		<PackageReference Include="MSTest.TestAdapter" Version="3.10.4" />
+		<PackageReference Include="MSTest.TestFramework" Version="3.10.4" />
+		<PackageReference Include="netDumbster" Version="3.1.1" />
+		<PackageReference Include="NodaTime.Testing" Version="3.2.2" />
+		<PackageReference Include="Reqnroll.MsTest" Version="3.0.2" />
+		<PackageReference Include="Reqnroll.Tools.MsBuild.Generation" Version="3.0.2" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\DecentSilvia.Common\DecentSilvia.Common.csproj" />
+    <ProjectReference Include="..\DecentSilvia.Core.API\DecentSilvia.Core.API.csproj" />
+    <ProjectReference Include="..\DecentSilvia.Core.Application\DecentSilvia.Core.Application.csproj" />
+    <ProjectReference Include="..\DecentSilvia.Core.Common\DecentSilvia.Core.Common.csproj" />
+    <ProjectReference Include="..\DecentSilvia.Core.Database\DecentSilvia.Core.Database.sqlproj" />
+    <ProjectReference Include="..\DecentSilvia.Core.WebInterface\DecentSilvia.Core.WebInterface.csproj" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="appsettings.SpecFlow.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="DecentSilvia.Core.Database.dacpac">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+
+</Project>

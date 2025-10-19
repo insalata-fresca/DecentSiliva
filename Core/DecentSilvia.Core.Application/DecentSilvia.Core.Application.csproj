@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<TargetFramework>net8.0</TargetFramework>
+	  <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Ark.Tools.Outbox" Version="5.5.0" />
+    <PackageReference Include="Ark.Tools.Outbox.Rebus" Version="5.5.0" />
+    <PackageReference Include="Ark.Tools.Outbox.SqlServer" Version="5.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DecentSilvia.Core.API\DecentSilvia.Core.API.csproj" />
+  </ItemGroup>
+
+</Project>
